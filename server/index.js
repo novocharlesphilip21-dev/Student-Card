@@ -87,6 +87,31 @@ function reportError(response, error) {
 }
 
 const app = express();
+
+const allowedOrigins = new Set([
+  "https://student-card-flame.vercel.app",
+]);
+
+app.use((request, response, next) => {
+  const origin = request.headers.origin;
+
+  if (origin && allowedOrigins.has(origin)) {
+    response.setHeader("Access-Control-Allow-Origin", origin);
+    response.setHeader("Vary", "Origin");
+    response.setHeader(
+      "Access-Control-Allow-Methods",
+      "GET, POST, PUT, DELETE, OPTIONS"
+    );
+    response.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  }
+
+  if (request.method === "OPTIONS") {
+    return response.sendStatus(204);
+  }
+
+  next();
+});
+
 app.use(express.json());
 
 app.get("/api/students", async (_request, response) => {
