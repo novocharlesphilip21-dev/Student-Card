@@ -2,7 +2,7 @@ import "dotenv/config";
 import express from "express";
 import mysql from "mysql2/promise";
 
-const port = Number(process.env.API_PORT || 3001);
+const port = Number(process.env.PORT || process.env.API_PORT || 3001);
 const dbPort = Number(process.env.DB_PORT || 3306);
 const dbName = process.env.DB_NAME || "student_portal_db";
 const tableName = process.env.DB_TABLE || "students";
@@ -192,7 +192,7 @@ app.use((error, _request, response, _next) => {
 });
 
 await pool.query("SELECT 1");
-app.listen(port, "127.0.0.1", () => {
+app.listen(port, "0.0.0.0", () => {
   console.log(
     `Student API connected to ${dbName}.${tableName} and listening on http://127.0.0.1:${port}`
   );
